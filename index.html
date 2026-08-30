@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Jogópolis — Crie seu Jogo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<div class="tile-texture"></div>
+
+<div class="clouds">
+  <div class="cloud c1"><svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg"><ellipse cx="30" cy="35" rx="28" ry="18" fill="#FFFFFF"/><ellipse cx="55" cy="25" rx="22" ry="16" fill="#FFFFFF"/><ellipse cx="72" cy="38" rx="20" ry="14" fill="#FFFFFF"/></svg></div>
+  <div class="cloud c2"><svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg"><ellipse cx="30" cy="35" rx="28" ry="18" fill="#FFFFFF"/><ellipse cx="55" cy="25" rx="22" ry="16" fill="#FFFFFF"/><ellipse cx="72" cy="38" rx="20" ry="14" fill="#FFFFFF"/></svg></div>
+  <div class="cloud c3"><svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg"><ellipse cx="30" cy="35" rx="28" ry="18" fill="#FFFFFF"/><ellipse cx="55" cy="25" rx="22" ry="16" fill="#FFFFFF"/><ellipse cx="72" cy="38" rx="20" ry="14" fill="#FFFFFF"/></svg></div>
+</div>
+
+<div class="floaties">
+  <div class="floaty p1"></div>
+  <div class="floaty p2"></div>
+  <div class="floaty p3"></div>
+  <div class="floaty p4"></div>
+</div>
+
+<div class="skyline">
+  <svg viewBox="0 0 1200 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,140 C150,80 300,180 480,110 C650,50 800,150 1000,90 C1100,60 1160,110 1200,100 L1200,200 L0,200 Z" fill="#BEE3FA" opacity="0.6"/>
+    <path d="M0,170 C180,120 340,190 520,150 C700,110 880,180 1050,140 C1120,120 1170,150 1200,150 L1200,200 L0,200 Z" fill="#9FD6F5" opacity="0.7"/>
+  </svg>
+</div>
+
+<header class="topbar">
+  <div class="logo"><span class="logo-badge">🎮</span> Jogópolis</div>
+</header>
+
+<section class="hero">
+  <h1>Crie o seu próprio jogo!</h1>
+  <p>Escolha seu planeta, sua raça e sua história ✨</p>
+  <button class="cta-btn" onclick="openCreate()">
+    <span class="cta-ico" aria-hidden="true">
+      <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <g transform="rotate(-12 24 24)">
+          <circle cx="17" cy="13" r="4.6" fill="#fff"/>
+          <circle cx="31" cy="13" r="4.6" fill="#fff"/>
+          <rect x="9" y="13" width="30" height="24" rx="5" fill="#fff"/>
+          <circle cx="17" cy="23" r="2.9" fill="#FF6B4A"/>
+          <circle cx="31" cy="23" r="2.9" fill="#FF6B4A"/>
+          <circle cx="17" cy="31" r="2.9" fill="#FF6B4A"/>
+          <circle cx="31" cy="31" r="2.9" fill="#FF6B4A"/>
+        </g>
+      </svg>
+    </span>
+    Criar Jogo Novo
+  </button>
+</section>
+
+<section class="games-section my-games-section" id="my-games-section" hidden>
+  <h2>🎮 Meus Jogos</h2>
+  <div class="cards-grid" id="my-games"></div>
+</section>
+
+<section class="games-section">
+  <h2>Jogos para Jogar</h2>
+  <div class="cards-grid">
+    <div class="game-card active" onclick="openArcade()">
+      <div class="card-icon">👾</div>
+      <h3>Aventura Pac-Man</h3>
+      <p>Descubra a história e jogue no fliperama!</p>
+      <span class="badge">Jogar agora</span>
+    </div>
+    <div class="game-card locked">
+      <div class="card-icon">🔒</div>
+      <h3>Em breve</h3>
+      <p>Novo jogo chegando</p>
+      <span class="badge">Em breve</span>
+    </div>
+    <div class="game-card locked">
+      <div class="card-icon">🔒</div>
+      <h3>Em breve</h3>
+      <p>Novo jogo chegando</p>
+      <span class="badge">Em breve</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLUXO DE CRIAÇÃO ============ -->
+<div id="create-modal" class="modal hidden" onclick="if(event.target===this) closeModal('create-modal')">
+  <div class="modal-content">
+    <button class="close-btn" data-modal="create-modal" onclick="closeModal('create-modal')">✕</button>
+
+    <div class="creator-head">
+      <button class="home-btn" type="button" onclick="goHome()">🏠 Voltar pro início</button>
+      <h2>Vamos criar seu jogo!</h2>
+      <input id="game-name" class="game-name-input" type="text" maxlength="28" placeholder="✏️ Dê um nome pro seu jogo…" oninput="setGameName(this.value)">
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn on" onclick="showTab('personagem')" id="tab-btn-personagem">🧍 Personagem</button>
+      <button class="tab-btn" onclick="showTab('mapa')" id="tab-btn-mapa">🗺️ Mapa</button>
+    </div>
+
+    <!-- ABA PERSONAGEM -->
+    <div class="tab-panel on" id="tab-personagem">
+
+      <div class="char-preview">
+        <div class="char-stage" id="char-stage"></div>
+        <div class="char-name" id="pv-nome">Seu Herói</div>
+        <div class="char-sub" id="pv-sub"></div>
+      </div>
+
+      <div class="cat open">
+        <div class="cat-head" onclick="toggleCat(this)">
+          <span class="cat-title">🦸 Classe de Herói</span><span class="chev">⌄</span>
+        </div>
+        <div class="cat-body">
+          <p class="cat-desc">Cada classe já vem com traje e poder — dá pra trocar depois</p>
+          <div class="opt-grid" data-opt="classe"></div>
+        </div>
+      </div>
+
+      <div class="cat open">
+        <div class="cat-head" onclick="toggleCat(this)">
+          <span class="cat-title">🧑 Sexo do Personagem</span><span class="chev">⌄</span>
+        </div>
+        <div class="cat-body">
+          <p class="cat-desc">Muda o corpo do herói (menina ganha saia no traje)</p>
+          <div class="opt-grid" data-opt="corpo"></div>
+        </div>
+      </div>
+
+      <div class="cat">
+        <div class="cat-head" onclick="toggleCat(this)">
+          <span class="cat-title">💇 Cabelo</span><span class="chev">⌄</span>
+        </div>
+        <div class="cat-body">
+          <p class="cat-desc">Estilo</p>
+          <div class="opt-grid" data-opt="cabelo"></div>
+          <p class="cat-desc" style="margin-top:12px">Cor do cabelo</p>
+          <div class="opt-grid swatches" data-opt="cabeloCor"></div>
+        </div>
+      </div>
+
+      <div class="cat">
+        <div class="cat-head" onclick="toggleCat(this)">
+          <span class="cat-title">🎨 Pele e Rosto</span><span class="chev">⌄</span>
+        </div>
+        <div class="cat-body">
+          <p class="cat-desc">Tom de pele</p>
+          <div class="opt-grid swatches" data-opt="pele"></div>
+          <p class="cat-desc" style="margin-top:12px">Expressão</p>
+          <div class="opt-grid" data-opt="rosto"></div>
+        </div>
+      </div>
+
+      <div class="cat">
+        <div class="cat-head" onclick="toggleCat(this)">
+          <span class="cat-title">👕 Traje</span><span class="chev">⌄</span>
+        </div>
+        <div class="cat-body">
+          <p class="cat-desc">Estilo do traje</p>
+          <div class="opt-grid" data-opt="traje"></div>
+          <p class="cat-desc" style="margin-top:12px">Cor do traje</p>
+          <div class="opt-grid swatches" data-opt="trajeCor"></div>
+        </div>
+      </div>
+
+      <div class="cat">
+        <div class="cat-head" onclick="toggleCat(this)">
+          <span class="cat-title">⚡ Superpoder</span><span class="chev">⌄</span>
+        </div>
+        <div class="cat-body">
+          <p class="cat-desc">O golpe especial do seu herói</p>
+          <div class="opt-grid" data-opt="poder"></div>
+        </div>
+      </div>
+
+      <div class="cat">
+        <div class="cat-head" onclick="toggleCat(this)">
+          <span class="cat-title">🎭 Acessório e Capa</span><span class="chev">⌄</span>
+        </div>
+        <div class="cat-body">
+          <p class="cat-desc">Máscara, viseira, capacete…</p>
+          <div class="opt-grid" data-opt="acessorio"></div>
+          <p class="cat-desc" style="margin-top:12px">Capa</p>
+          <div class="opt-grid" data-opt="capa"></div>
+        </div>
+      </div>
+
+      <div class="cat">
+        <div class="cat-head" onclick="toggleCat(this)">
+          <span class="cat-title">✏️ Nome do Herói</span><span class="chev">⌄</span>
+        </div>
+        <div class="cat-body">
+          <p class="cat-desc">Digite o nome do personagem</p>
+          <input class="name-input" id="nome-input" type="text" placeholder="Ex: Sentinela Estelar" maxlength="20" oninput="setName(this.value)">
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ABA MAPA (editor de tiles) -->
+    <div class="tab-panel" id="tab-mapa">
+      <div class="map-editor">
+
+        <div class="fase-box">
+          <div class="obj-title">🎬 Fases do jogo <span class="obj-hint">— cada fase é um cenário; o jogo passa de uma pra outra</span></div>
+          <div class="fase-bar" id="fase-bar"></div>
+        </div>
+
+        <div class="tema-box">
+          <div class="obj-title">🌍 Tema desta fase <span class="obj-hint">— troca e já vem um cenário pronto</span></div>
+          <div class="opt-grid" id="tema-tipos"></div>
+        </div>
+
+        <details class="tile-help">
+          <summary>❓ O que cada peça faz</summary>
+          <ul>
+            <li>🧱 <b>Blocos</b> — chão e plataformas (dá pra pisar) · 🧊 <b>Gelo</b> escorrega</li>
+            <li>🌋💧🌵 <b>Perigos</b> — encostou, perde 1 coração</li>
+            <li>🧨 <b>TNT</b> — pisou, explode e perde TUDO</li>
+            <li>⬆️ <b>Mola</b> — pula bem alto · 🪜 <b>Escada</b> — sobe segurando pular</li>
+            <li>🔑 <b>Chave</b> + 🚪 <b>Porta</b> — pegue as chaves que a porta abre</li>
+            <li>🚩 <b>Bandeira</b> — checkpoint (volta aqui se cair) · 🍄 <b>Cogumelo</b> — +1 coração</li>
+            <li>🪙💠 <b>Moeda/Esmeralda</b> — pontos · 🧟 <b>Mobs</b> — ataque (⚔️) ou pule na cabeça</li>
+            <li>🛏️ <b>Spawn</b> — início · 🧰 <b>Baú</b> — fim da fase</li>
+          </ul>
+        </details>
+
+        <div class="obj-box">
+          <div class="obj-title">🏁 Objetivo do jogo <span class="obj-hint">— o que o jogador precisa fazer pra vencer</span></div>
+          <div class="opt-grid" id="obj-tipos"></div>
+          <div class="obj-num" id="obj-num" hidden>
+            <span>Quantidade:</span>
+            <button class="seg" type="button" data-num="-1">−</button>
+            <b id="obj-n">3</b>
+            <button class="seg" type="button" data-num="1">+</button>
+          </div>
+          <div class="obj-preview" id="obj-preview"></div>
+        </div>
+
+        <div class="obj-box">
+          <div class="obj-title">⚔️ Combate do herói <span class="obj-hint">— vale no modo jogo</span></div>
+          <div class="cfg-row"><span>❤️ Vida</span><div class="opt-grid" data-cfg="vida"></div></div>
+          <div class="cfg-row"><span>⚔️ Dano</span><div class="opt-grid" data-cfg="dano"></div></div>
+          <div class="cfg-row"><span>🛡️ Defesa</span><div class="opt-grid" data-cfg="defesa"></div></div>
+        </div>
+
+        <ol class="map-steps">
+          <li>Escolha um <b>tema</b> — o cenário já vem montado</li>
+          <li>Pinte blocos por cima (toque / arraste)</li>
+          <li>Ajuste o <b>objetivo</b> e o <b>combate</b> abaixo</li>
+          <li>Toque em <b>▶️ Testar Jogo</b> pra jogar em tela cheia</li>
+        </ol>
+
+        <div class="map-toolbar">
+          <div class="tool-group">
+            <button class="map-tool on" data-tool="paint">🖌️ Pintar</button>
+            <button class="map-tool" data-tool="erase">🧽 Apagar</button>
+            <button class="map-tool ghost" id="map-clear">🧹 Limpar</button>
+          </div>
+          <div class="tool-group">
+            <span class="tool-label">Tamanho</span>
+            <button class="seg" data-size="P">P</button>
+            <button class="seg on" data-size="M">M</button>
+            <button class="seg" data-size="G">G</button>
+          </div>
+          <div class="tool-group">
+            <span class="tool-label">Fundo</span>
+            <button class="seg on" data-bg="☀️">☀️</button>
+            <button class="seg" data-bg="🌙">🌙</button>
+            <button class="seg" data-bg="🌧️">🌧️</button>
+            <button class="seg" data-bg="🌌">🌌</button>
+          </div>
+        </div>
+
+        <div class="brush-now" id="brush-now">Pincel: 🧱 Parede</div>
+
+        <div class="tile-palette" id="tile-palette"></div>
+
+        <div class="map-grid-wrap">
+          <div class="map-grid" id="map-grid"></div>
+        </div>
+
+        <div class="map-status" id="map-status"></div>
+
+      </div>
+    </div>
+
+    <div class="control-bar">
+      <button class="ctrl-btn test" onclick="openTestWorld()">▶️ Testar Jogo</button>
+      <button class="ctrl-btn save" onclick="saveGame()">💾 Salvar Meu Jogo</button>
+      <button class="ctrl-btn share" onclick="openShare()">🔗 Compartilhar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ COMPARTILHAR ============ -->
+<div id="share-modal" class="modal hidden" onclick="if(event.target===this) closeShare()">
+  <div class="modal-content share-content">
+    <button class="close-btn" type="button" onclick="closeShare()">✕</button>
+    <div class="creator-head">
+      <h2>🔗 Compartilhar jogo</h2>
+      <p class="modal-sub">Copie o código (ou o link) e mande pra quem quiser jogar.</p>
+    </div>
+    <div class="share-body">
+      <label class="share-label" for="share-code">Código do seu jogo</label>
+      <textarea id="share-code" class="share-area" readonly rows="4"></textarea>
+      <div class="share-row">
+        <button class="ctrl-btn save" type="button" onclick="doCopyCode()">📋 Copiar código</button>
+        <button class="ctrl-btn share" type="button" onclick="doCopyLink()">🔗 Copiar link</button>
+      </div>
+      <hr class="share-hr">
+      <label class="share-label" for="import-code">Importar um jogo</label>
+      <textarea id="import-code" class="share-area" rows="3" placeholder="Cole aqui o código ou o link que te mandaram…"></textarea>
+      <button class="ctrl-btn test" type="button" onclick="doImport()">📥 Importar este jogo</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ JOGAR (TELA CHEIA) ============ -->
+<div id="play-screen" class="play-screen hidden">
+  <button class="play-exit" type="button" onclick="closePlay()">🏠 Sair pro início</button>
+  <div class="play-hud">
+    <span id="play-hp" class="play-hp">❤️❤️❤️</span>
+    <span id="play-obj" class="play-obj">Objetivo</span>
+    <span class="play-coins"><span id="play-fase" class="play-fase">Fase 1</span> · 🪙 <b id="play-coins">0</b></span>
+  </div>
+  <div id="play-stage" class="play-stage"></div>
+  <div class="play-controls">
+    <div class="pc-left">
+      <button class="pad-btn" type="button" data-move="left">◀</button>
+      <button class="pad-btn" type="button" data-move="right">▶</button>
+    </div>
+    <div class="pc-right">
+      <button class="pad-btn atk" type="button" data-move="attack">⚔️</button>
+      <button class="pad-btn jump" type="button" data-move="jump">⤴</button>
+    </div>
+  </div>
+  <div id="play-message" class="play-message hidden"></div>
+</div>
+
+<!-- ============ FLIPERAMA PAC-MAN (TELA CHEIA) ============ -->
+<div id="arcade" class="arcade hidden">
+  <button class="arcade-exit" onclick="closeArcade()">✕ Sair</button>
+
+  <div class="arcade-cabinet">
+    <div class="cabinet-marquee">A AVENTURA DO PAC-MAN</div>
+
+    <div class="cabinet-stage-tabs">
+      <button class="stage-tab on" data-stage="historia">1 · História</button>
+      <button class="stage-tab" data-stage="video">2 · Vídeo</button>
+      <button class="stage-tab" data-stage="quiz">3 · Desafio</button>
+      <button class="stage-tab" data-stage="jogo">4 · Jogar</button>
+    </div>
+
+    <div class="cabinet-screen-frame">
+      <div class="cabinet-screen scanlines">
+        <div class="screen-fx" aria-hidden="true"></div>
+
+        <!-- ETAPA 1: HISTÓRIA EM SLIDES -->
+        <div class="stage" id="stage-historia">
+          <button id="narration-toggle" class="narration-btn" onclick="toggleNarration()">🔊</button>
+
+          <div class="attract-strip">
+            <div class="attract-dots">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="attract-pac"></div>
+          </div>
+
+          <div class="story-dots">
+            <span class="dot on" data-i="0"></span><span class="dot" data-i="1"></span><span class="dot" data-i="2"></span><span class="dot" data-i="3"></span><span class="dot" data-i="4"></span><span class="dot" data-i="5"></span><span class="dot" data-i="6"></span><span class="dot" data-i="7"></span><span class="dot" data-i="8"></span>
+          </div>
+          <div class="slide-counter" id="slide-counter">SLIDE 1 / 9</div>
+
+          <div class="story-track" id="story-track">
+
+            <div class="story-slide on" data-i="0">
+              <div class="story-art">
+                <svg viewBox="0 0 160 160" class="story-svg">
+                  <defs><linearGradient id="s0sky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FF9E7A"/><stop offset="55%" stop-color="#FFC93C"/><stop offset="100%" stop-color="#FFE9A8"/>
+                  </linearGradient></defs>
+                  <rect width="160" height="160" rx="18" fill="url(#s0sky)"/>
+                  <g class="spin" style="transform-origin:112px 46px">
+                    <g stroke="#FF6B4A" stroke-width="4" stroke-linecap="round">
+                      <line x1="112" y1="6" x2="112" y2="24"/><line x1="112" y1="68" x2="112" y2="86"/>
+                      <line x1="72" y1="46" x2="90" y2="46"/><line x1="134" y1="46" x2="152" y2="46"/>
+                      <line x1="84" y1="18" x2="97" y2="31"/><line x1="127" y1="31" x2="140" y2="18"/>
+                      <line x1="84" y1="74" x2="97" y2="61"/><line x1="127" y1="61" x2="140" y2="74"/>
+                    </g>
+                  </g>
+                  <circle cx="112" cy="46" r="20" fill="#FF5252"/>
+                  <path d="M0,134 L42,70 Q54,52 66,70 L108,134 Z" fill="#5B7FBF"/>
+                  <path d="M48,92 Q66,78 84,92 L75,104 Q66,98 57,104 Z" fill="#EAF6FF"/>
+                  <rect x="0" y="132" width="160" height="28" fill="#2E2E6B"/>
+                  <g fill="#E03B3B">
+                    <rect x="16" y="98" width="8" height="34"/><rect x="42" y="98" width="8" height="34"/>
+                    <rect x="8" y="92" width="50" height="8" rx="2"/><rect x="12" y="104" width="42" height="5" rx="2"/>
+                  </g>
+                  <text x="116" y="152" text-anchor="middle" font-size="14" font-family="'Press Start 2P',monospace" fill="#FFE94D">1980</text>
+                </svg>
+              </div>
+              <h2>JAPÃO, 1980</h2>
+              <p class="story-text">Nossa história começa no <b>Japão</b>, no ano de <b>1980</b>. Lá existia a <b>Namco</b>, uma empresa que fazia máquinas de fliperama — aquelas caixas gigantes de jogo que ficavam em lojas e shoppings.</p>
+            </div>
+
+            <div class="story-slide" data-i="1">
+              <div class="story-art">
+                <svg viewBox="0 0 160 160" class="story-svg">
+                  <rect width="160" height="160" rx="18" fill="#1B1B3A"/>
+                  <rect x="72" y="16" width="74" height="120" rx="12" fill="#3A2E8C"/>
+                  <rect x="82" y="30" width="54" height="42" rx="4" fill="#0B0B14"/>
+                  <circle class="pulse" cx="101" cy="51" r="13" fill="#FFE94D"/>
+                  <path d="M101,51 L115,44 A13,13 0 0,1 115,58 Z" fill="#0B0B14"/>
+                  <rect x="82" y="80" width="54" height="10" rx="3" fill="#7FE9FF"/>
+                  <circle cx="90" cy="108" r="6" fill="#FF6B4A"/><circle cx="110" cy="108" r="6" fill="#4CD37B"/><circle cx="130" cy="108" r="6" fill="#FFC93C"/>
+                  <circle cx="34" cy="72" r="21" fill="#FFD9B3"/>
+                  <path d="M13,70 a21,21 0 0,1 42,0 q-21,-13 -42,0Z" fill="#2B2B2B"/>
+                  <rect x="16" y="96" width="36" height="42" rx="12" fill="#4CD37B"/>
+                  <g class="floaty2">
+                    <path d="M44,44 q10,-18 26,-6 q11,9 0,20 q-7,8 -20,4 q-10,-3 -6,-18Z" fill="#EAF1FF"/>
+                    <circle cx="42" cy="54" r="3" fill="#EAF1FF"/><circle cx="37" cy="60" r="2" fill="#EAF1FF"/>
+                    <text x="52" y="40" font-size="14">💡</text>
+                  </g>
+                </svg>
+              </div>
+              <h2>TORU IWATANI</h2>
+              <p class="story-text">O criador se chamava <b>Toru Iwatani</b>, um japonês de <b>25 anos</b> que trabalhava na Namco. Na época, os jogos mais populares eram de <b>naves atirando</b> e <b>guerra espacial</b> — e ele queria fazer algo diferente.</p>
+            </div>
+
+            <div class="story-slide" data-i="2">
+              <div class="story-art">
+                <svg viewBox="0 0 160 160" class="story-svg">
+                  <rect width="160" height="160" rx="18" fill="#14142B"/>
+                  <g>
+                    <path d="M22,52 l16,-24 l16,24 l-8,6 l-8,-4 l-8,4Z" fill="#7FE9FF"/>
+                    <rect x="28" y="58" width="20" height="28" rx="3" fill="#4A6FB0"/>
+                    <line x1="38" y1="86" x2="38" y2="106" stroke="#FF5252" stroke-width="4" stroke-linecap="round"/>
+                  </g>
+                  <line x1="12" y1="26" x2="70" y2="112" stroke="#FF3B3B" stroke-width="9" stroke-linecap="round"/>
+                  <circle class="pulse" cx="112" cy="88" r="32" fill="#FFE94D"/>
+                  <path d="M112,88 L146,71 A34,34 0 0,1 146,105 Z" fill="#14142B"/>
+                  <path class="floaty2" d="M120,30 c-6,-9 -20,-7 -20,4 c0,9 13,15 20,22 c7,-7 20,-13 20,-22 c0,-11 -14,-13 -20,-4Z" fill="#FF6FA8"/>
+                  <g fill="#FFE94D"><circle cx="104" cy="128" r="4"/><circle cx="118" cy="128" r="4"/><circle cx="132" cy="128" r="4"/></g>
+                </svg>
+              </div>
+              <h2>POR QUE CRIAR ALGO NOVO?</h2>
+              <p class="story-text">Iwatani queria um jogo que <b>meninas também quisessem jogar</b> — algo sem tiro nem violência. Ele pensou: "por que não um jogo sobre <b>comer</b>?" Aí nasceu a ideia do Pac-Man!</p>
+            </div>
+
+            <div class="story-slide" data-i="3">
+              <div class="story-art">
+                <svg viewBox="0 0 160 160" class="story-svg pizza-morph">
+                  <rect width="160" height="160" rx="18" fill="#3A2415"/>
+                  <circle cx="80" cy="80" r="66" fill="#E9B84A"/>
+                  <circle cx="80" cy="80" r="58" fill="#F7D774"/>
+                  <circle cx="80" cy="80" r="50" fill="#FF3B2F"/>
+                  <circle cx="80" cy="80" r="44" fill="#FFC93C"/>
+                  <path d="M80,80 L148,52 A72,72 0 0,1 148,108 Z" fill="#3A2415"/>
+                  <g fill="#C62828">
+                    <circle cx="66" cy="54" r="6"/><circle cx="98" cy="66" r="6"/><circle cx="56" cy="92" r="6"/><circle cx="86" cy="106" r="6"/><circle cx="106" cy="96" r="5"/>
+                  </g>
+                  <g fill="#4CAF50"><circle cx="76" cy="72" r="3"/><circle cx="92" cy="88" r="3"/><circle cx="62" cy="74" r="2.5"/></g>
+                </svg>
+              </div>
+              <h2>A IDEIA VEIO DE UMA PIZZA!</h2>
+              <p class="story-text">A lenda mais famosa diz que Iwatani olhou pra uma <b>pizza com uma fatia faltando</b> na hora do almoço — e o formato redondo com a "boca" nasceu ali mesmo!</p>
+            </div>
+
+            <div class="story-slide" data-i="4">
+              <div class="story-art">
+                <svg viewBox="0 0 160 160" class="story-svg">
+                  <rect width="160" height="160" rx="18" fill="#0B0B2B"/>
+                  <rect x="8" y="16" width="144" height="6" rx="3" fill="#2323C9"/>
+                  <rect x="8" y="138" width="144" height="6" rx="3" fill="#2323C9"/>
+                  <g class="floaty2">
+                    <g transform="translate(8,4)">
+                      <path d="M4,64 a20,20 0 0,1 40,0 v42 l-6,-8 -7,8 -7,-8 -7,8 -6,-8Z" fill="#FF4D6D"/>
+                      <circle cx="16" cy="58" r="6.5" fill="#fff"/><circle cx="34" cy="58" r="6.5" fill="#fff"/><circle cx="19" cy="58" r="3" fill="#2323C9"/><circle cx="37" cy="58" r="3" fill="#2323C9"/>
+                    </g>
+                    <g transform="translate(46,12)">
+                      <path d="M4,64 a20,20 0 0,1 40,0 v42 l-6,-8 -7,8 -7,-8 -7,8 -6,-8Z" fill="#7FE9FF"/>
+                      <circle cx="16" cy="58" r="6.5" fill="#fff"/><circle cx="34" cy="58" r="6.5" fill="#fff"/><circle cx="14" cy="58" r="3" fill="#2323C9"/><circle cx="32" cy="58" r="3" fill="#2323C9"/>
+                    </g>
+                    <g transform="translate(84,6)">
+                      <path d="M4,64 a20,20 0 0,1 40,0 v42 l-6,-8 -7,8 -7,-8 -7,8 -6,-8Z" fill="#FFA33C"/>
+                      <circle cx="16" cy="58" r="6.5" fill="#fff"/><circle cx="34" cy="58" r="6.5" fill="#fff"/><circle cx="19" cy="58" r="3" fill="#2323C9"/><circle cx="37" cy="58" r="3" fill="#2323C9"/>
+                    </g>
+                    <g transform="translate(118,14)">
+                      <path d="M4,64 a20,20 0 0,1 40,0 v42 l-6,-8 -7,8 -7,-8 -7,8 -6,-8Z" fill="#4CD37B"/>
+                      <circle cx="16" cy="58" r="6.5" fill="#fff"/><circle cx="34" cy="58" r="6.5" fill="#fff"/><circle cx="14" cy="58" r="3" fill="#2323C9"/><circle cx="32" cy="58" r="3" fill="#2323C9"/>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              <h2>OS 4 FANTASMAS</h2>
+              <p class="story-text">Cada fantasma tinha uma <b>cor e uma personalidade</b> diferente: um perseguia direto, outro tentava te cercar. Isso deixava o jogo <b>imprevisível</b> — mesmo com pouca tecnologia, era inteligente!</p>
+            </div>
+
+            <div class="story-slide" data-i="5">
+              <div class="story-art">
+                <svg viewBox="0 0 160 160" class="story-svg">
+                  <rect width="160" height="160" rx="18" fill="#07131A"/>
+                  <g stroke="#1FA36B" stroke-width="2" fill="none" opacity=".75">
+                    <path d="M20,22 h28 v18 h44"/><path d="M18,140 h52 v-28 h30"/><path d="M142,32 h-30 v40 h-22"/><path d="M144,118 h-42 v-18"/>
+                  </g>
+                  <g fill="#0FB36B"><circle cx="20" cy="22" r="3"/><circle cx="18" cy="140" r="3"/><circle cx="142" cy="32" r="3"/><circle cx="144" cy="118" r="3"/></g>
+                  <rect x="44" y="44" width="72" height="72" rx="10" fill="#12121A" stroke="#33334A" stroke-width="2"/>
+                  <g fill="#0B0B14">
+                    <rect x="36" y="54" width="8" height="6"/><rect x="36" y="70" width="8" height="6"/><rect x="36" y="86" width="8" height="6"/><rect x="36" y="102" width="8" height="6"/>
+                    <rect x="116" y="54" width="8" height="6"/><rect x="116" y="70" width="8" height="6"/><rect x="116" y="86" width="8" height="6"/><rect x="116" y="102" width="8" height="6"/>
+                  </g>
+                  <text x="80" y="86" text-anchor="middle" font-size="20" fill="#7FE9FF" font-family="'Press Start 2P',monospace">Z80</text>
+                  <circle class="blink" cx="104" cy="104" r="4" fill="#FFE94D"/>
+                </svg>
+              </div>
+              <h2>A TECNOLOGIA DA ÉPOCA</h2>
+              <p class="story-text">O jogo rodava num processador chamado <b>Zilog Z80</b>, com uma memória <b>milhares de vezes menor</b> que a de um celular comum de hoje. Tudo era desenhado com poucos quadradinhos coloridos, os pixels!</p>
+            </div>
+
+            <div class="story-slide" data-i="6">
+              <div class="story-art">
+                <svg viewBox="0 0 160 160" class="story-svg">
+                  <rect width="160" height="160" rx="18" fill="#12122B"/>
+                  <rect x="12" y="18" width="62" height="124" rx="10" fill="#07110B" stroke="#1FA36B" stroke-width="2"/>
+                  <text x="18" y="36" font-size="7" fill="#7FE9FF" font-family="monospace">1980 · ASM</text>
+                  <g font-size="8" fill="#3CE07A" font-family="monospace">
+                    <text x="18" y="56">LD A,01</text><text x="18" y="72">JP $8000</text><text x="18" y="88">OUT 3,A</text><text x="18" y="104">CALL MOV</text><text x="18" y="120">RET</text>
+                  </g>
+                  <rect class="blink" x="18" y="126" width="7" height="9" fill="#3CE07A"/>
+                  <rect x="86" y="18" width="62" height="124" rx="10" fill="#141733" stroke="#7FE9FF" stroke-width="2"/>
+                  <text x="92" y="36" font-size="7" fill="#7FE9FF" font-family="monospace">HOJE · BLOCOS</text>
+                  <rect class="floaty2" x="94" y="48" width="46" height="14" rx="4" fill="#7FE9FF"/>
+                  <rect x="94" y="70" width="46" height="14" rx="4" fill="#FF6FA8"/>
+                  <rect x="94" y="92" width="46" height="14" rx="4" fill="#4CD37B"/>
+                  <rect x="94" y="114" width="46" height="14" rx="4" fill="#FFA33C"/>
+                </svg>
+              </div>
+              <h2>A LINGUAGEM MUDOU MUITO</h2>
+              <p class="story-text">Na época, tudo era escrito em <b>Assembly</b>, uma linguagem bem difícil, quase "conversando direto com o processador". Hoje se faz jogos com linguagens como <b>JavaScript</b> ou <b>C#</b> — e no nosso Criar Jogo, você monta tudo <b>sem escrever nenhum código</b>, só escolhendo peças!</p>
+            </div>
+
+            <div class="story-slide" data-i="7">
+              <div class="story-art">
+                <svg viewBox="0 0 160 160" class="story-svg">
+                  <rect width="160" height="160" rx="18" fill="#0A0A24"/>
+                  <circle cx="80" cy="80" r="46" fill="#1E7FD6"/>
+                  <path d="M50,52 q20,-10 36,2 q-8,15 6,24 q-15,11 -6,23 q-22,7 -34,-9 q11,-17 -6,-25 q5,-8 4,-15Z" fill="#4CD37B"/>
+                  <g class="spin" style="transform-origin:80px 80px">
+                    <ellipse cx="80" cy="80" rx="68" ry="26" fill="none" stroke="#FFE94D" stroke-width="3" stroke-dasharray="4 9"/>
+                    <circle cx="148" cy="80" r="6" fill="#FFE94D"/>
+                    <circle cx="12" cy="80" r="4" fill="#FF6FA8"/>
+                  </g>
+                  <path d="M122,24 l3,8 8,1 -6,5 2,8 -7,-4 -7,4 2,-8 -6,-5 8,-1Z" fill="#FFE94D"/>
+                  <path d="M28,120 l2,5 6,1 -4,4 1,6 -5,-3 -5,3 1,-6 -4,-4 6,-1Z" fill="#7FE9FF"/>
+                </svg>
+              </div>
+              <h2>VIROU FEBRE MUNDIAL</h2>
+              <p class="story-text">Pac-Man foi lançado no Japão em <b>maio de 1980</b> e depois nos Estados Unidos. Virou um dos jogos <b>mais vendidos da história</b>, com bonecos, desenho animado e até uma música de sucesso!</p>
+            </div>
+
+            <div class="story-slide" data-i="8">
+              <div class="story-art">
+                <svg viewBox="0 0 160 160" class="story-svg">
+                  <defs><radialGradient id="s8g" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#7FE9FF"/><stop offset="100%" stop-color="#2323C9"/></radialGradient></defs>
+                  <rect width="160" height="160" rx="18" fill="url(#s8g)"/>
+                  <circle class="pulse" cx="80" cy="72" r="42" fill="#FFE94D"/>
+                  <path d="M80,72 L126,49 A46,46 0 0,1 126,95 Z" fill="#2323C9"/>
+                  <circle cx="66" cy="60" r="5" fill="#2323C9"/>
+                  <rect x="40" y="120" width="80" height="24" rx="12" fill="#0B0B14"/>
+                  <text x="80" y="137" text-anchor="middle" font-size="12" font-family="'Press Start 2P',monospace" fill="#FFE94D">PLAY</text>
+                  <g fill="#fff"><circle cx="28" cy="34" r="3"/><circle cx="134" cy="42" r="2.5"/><circle cx="120" cy="20" r="2"/><circle cx="24" cy="104" r="2"/></g>
+                </svg>
+              </div>
+              <h2>AGORA É SUA VEZ!</h2>
+              <p class="story-text">Mais de 40 anos depois, Pac-Man continua sendo jogado no mundo todo. A seguir tem um <b>vídeo rapidinho</b> contando tudo de novo, e depois um <b>desafio</b> pra ver se você prestou atenção!</p>
+            </div>
+
+          </div>
+
+          <div class="story-nav">
+            <button class="story-skip" onclick="skipStory()">Pular</button>
+            <button class="arcade-pill" id="story-next-btn" onclick="nextSlide()">PRÓXIMO ▶</button>
+          </div>
+        </div>
+
+        <!-- ETAPA 2: VÍDEO -->
+        <div class="stage hidden" id="stage-video">
+          <h2 class="quiz-title">🎬 Recapitulando</h2>
+          <p class="quiz-question" style="margin-bottom:12px;">Toque no vídeo pra assistir a mesma história, contada rapidinho:</p>
+          <div class="video-wrap" onclick="window.open('https://www.youtube.com/watch?v=hXAO03YMRHs','_blank')">
+            <img src="https://img.youtube.com/vi/hXAO03YMRHs/hqdefault.jpg" alt="Vídeo: A história resumida do PAC-MAN" loading="lazy">
+            <div class="play-badge">▶</div>
+          </div>
+          <div class="story-nav">
+            <button class="arcade-pill" onclick="showStage('quiz')">CONTINUAR PRO DESAFIO! 🧠</button>
+          </div>
+        </div>
+
+        <!-- ETAPA 3: QUIZ (montado pelo JS) -->
+        <div class="stage hidden" id="stage-quiz"></div>
+
+        <!-- ETAPA 4: JOGO PAC-MAN -->
+        <div class="stage hidden" id="stage-jogo">
+          <div class="hud">
+            <span>FASE <b id="level-num">1</b>/<span id="level-total">3</span></span>
+            <span>PONTOS <b id="score">0</b></span>
+            <span id="dots-left">restantes</span>
+          </div>
+          <div id="maze" class="maze"></div>
+          <div class="dpad">
+            <button class="dpad-btn" data-dir="up">▲</button>
+            <div class="dpad-row">
+              <button class="dpad-btn" data-dir="left">◀</button>
+              <button class="dpad-btn" data-dir="right">▶</button>
+            </div>
+            <button class="dpad-btn" data-dir="down">▼</button>
+          </div>
+          <div id="game-message" class="game-message hidden"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CONTROLES FÍSICOS DO FLIPERAMA -->
+    <div class="cabinet-controls">
+      <div class="joystick" aria-label="Joystick">
+        <div class="base"></div>
+        <div class="stick"></div>
+        <button class="joy-btn joy-up"    data-dir="up">▲</button>
+        <button class="joy-btn joy-down"  data-dir="down">▼</button>
+        <button class="joy-btn joy-left"  data-dir="left">◀</button>
+        <button class="joy-btn joy-right" data-dir="right">▶</button>
+      </div>
+      <div class="arcade-buttons">
+        <button class="arcade-btn-big red" id="cab-start" title="Começar / Avançar"></button>
+        <button class="arcade-btn-big blue" id="cab-sound" title="Som da narração"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/criador.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/salvar.js"></script>
+<script src="js/arcade.js"></script>
+</body>
+</html>
